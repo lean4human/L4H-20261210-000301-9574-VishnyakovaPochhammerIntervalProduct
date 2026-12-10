@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a>0$ be real. For each nonnegative integer $k$, write",
+      "id": "positive-real-parameter",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 0 < a → ∀ f g : ℝ[X], f ≠ 0 → g ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a>0$ be real. For each nonnegative integer $k$, write\n$$\n(a)_k=\\prod_{j=0}^{k-1}(a+j),\\qquad x^{\\underline{k}}=\\prod_{j=0}^{k-1}(x-j).\n$$\nBoth empty products are $1$. Every real polynomial $P$ has a unique expansion\n$$\nP(x)=\\sum_{k=0}^{n} b_k\\frac{x^{\\underline{k}}}{(a)_k}.\n$$\nVishnyakova’s linear operator is defined by\n$$\n\\mathcal L_a(P)(x)=\\sum_{k=0}^{n} b_k x^k.\n$$",
+      "id": "normalized-falling-basis-transform",
+      "lean_fragment": "/-- The sequence of descending Pochhammer polynomials. -/\nnoncomputable def VishnyakovaIntervalProduct.fallingSequence : Polynomial.Sequence ℝ where\n  elems' := descPochhammer ℝ\n  degree_eq' k := by\n    rw [degree_eq_natDegree (monic_descPochhammer ℝ k).ne_zero,\n      descPochhammer_natDegree]\n\n/-- The real polynomial basis given by the descending Pochhammer polynomials. -/\nnoncomputable def VishnyakovaIntervalProduct.fallingBasis : Module.Basis ℕ ℝ ℝ[X] :=\n  VishnyakovaIntervalProduct.fallingSequence.basis (fun k => by\n    change IsUnit (descPochhammer ℝ k).leadingCoeff\n    rw [(monic_descPochhammer ℝ k).leadingCoeff]\n    exact isUnit_one)\n\n/-- Vishnyakova's transform from Definition 1.4, equation (8). -/\nnoncomputable def VishnyakovaIntervalProduct.lOp (a : ℝ) : ℝ[X] →ₗ[ℝ] ℝ[X] :=\n  VishnyakovaIntervalProduct.fallingBasis.constr ℝ\n    (fun k => (ascPochhammer ℝ k).eval a • X ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_1,P_2\\in\\mathbb R[x]$ be arbitrary nonzero polynomials. Suppose that for each $i\\in\\{1,2\\}$ and every $z\\in\\mathbb C$,",
+      "id": "arbitrary-nonzero-real-factors",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 0 < a → ∀ f g : ℝ[X], f ≠ 0 → g ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_1,P_2\\in\\mathbb R[x]$ be arbitrary nonzero polynomials. Suppose that for each $i\\in\\{1,2\\}$ and every $z\\in\\mathbb C$,\n$$\n(\\mathcal L_a(P_i))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{and}\\ -1\\le\\operatorname{Re}z\\le 0.\n$$",
+      "id": "both-complex-root-premises",
+      "lean_fragment": "/-- All complex roots are real and lie in the closed interval [-1, 0]. -/\ndef VishnyakovaIntervalProduct.RealRootsInUnitInterval (p : ℝ[X]) : Prop :=\n  ∀ z ∈ (p.map (algebraMap ℝ ℂ)).roots,\n    z.im = 0 ∧ z.re ∈ Set.Icc (-1) 0\n\n/-- Vishnyakova, arXiv:2608.03723v1, Open Problem 1.9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 0 < a → ∀ f g : ℝ[X], f ≠ 0 → g ≠ 0 →\n    VishnyakovaIntervalProduct.RealRootsInUnitInterval\n      (VishnyakovaIntervalProduct.lOp a f) →\n    VishnyakovaIntervalProduct.RealRootsInUnitInterval\n      (VishnyakovaIntervalProduct.lOp a g) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\mathcal L_a(P_1P_2)$ be nonzero and satisfy\n$$\n\\forall z\\in\\mathbb C,\\quad\n(\\mathcal L_a(P_1P_2))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{and}\\ -1\\le\\operatorname{Re}z\\le 0\n$$\nfor every such $a,P_1,P_2$?",
+      "id": "transformed-product-conclusion",
+      "lean_fragment": "    VishnyakovaIntervalProduct.lOp a (f * g) ≠ 0 ∧\n      VishnyakovaIntervalProduct.RealRootsInUnitInterval\n        (VishnyakovaIntervalProduct.lOp a (f * g))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea7884901ce82f37cd5e3710da256dd575aa61de",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the normalized falling-factorial transform as a real linear map and checks every complex root of the two transformed inputs and their transformed product. It covers the full positive parameter range and both endpoints of the interval.",
+      "credit": "Anna Vishnyakova poses the general question in arXiv:2608.03723v1, Open Problem 1.9, and defines the transform in Definition 1.4. Theorem D credits the parameter-one case to D. G. Wagner [14]. The pinned TrureTuring TwoFactor declaration supplies the full formal proof.",
+      "motivation": "For a positive real parameter the zeros of the transformed polynomial in the closed interval encode real nonpositive zeros of the weighted generating numerator by equation (7). The multiplication question asks whether such polynomials form a multiplicatively closed class for each parameter.",
+      "statement": "Let $a>0$ be real. For each nonnegative integer $k$, write\n$$\n(a)_k=\\prod_{j=0}^{k-1}(a+j),\\qquad x^{\\underline{k}}=\\prod_{j=0}^{k-1}(x-j).\n$$\nBoth empty products are $1$. Every real polynomial $P$ has a unique expansion\n$$\nP(x)=\\sum_{k=0}^{n} b_k\\frac{x^{\\underline{k}}}{(a)_k}.\n$$\nVishnyakova’s linear operator is defined by\n$$\n\\mathcal L_a(P)(x)=\\sum_{k=0}^{n} b_k x^k.\n$$\n\nLet $P_1,P_2\\in\\mathbb R[x]$ be arbitrary nonzero polynomials. Suppose that for each $i\\in\\{1,2\\}$ and every $z\\in\\mathbb C$,\n$$\n(\\mathcal L_a(P_i))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{and}\\ -1\\le\\operatorname{Re}z\\le 0.\n$$\nMust $\\mathcal L_a(P_1P_2)$ be nonzero and satisfy\n$$\n\\forall z\\in\\mathbb C,\\quad\n(\\mathcal L_a(P_1P_2))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{and}\\ -1\\le\\operatorname{Re}z\\le 0\n$$\nfor every such $a,P_1,P_2$?",
+      "title": "Vishnyakova’s Open Problem 1.9 on multiplication preserving Pochhammer-transformed roots in the closed interval [-1,0]"
+    },
+    "zh": {
+      "contribution": "冻结目标把归一化降阶乘变换写成实线性映射，并对两个变换后因子及其乘积的变换检查全部复零点，涵盖任意正实参数与闭区间两端。",
+      "credit": "Anna Vishnyakova 在 arXiv:2608.03723v1 的开放问题 1.9 提出一般情形，并在定义 1.4 给出变换。定理 D 将参数为 1 的情形归功于 D. G. Wagner [14]。固定版本的 TrureTuring TwoFactor 声明给出完整形式化证明。",
+      "motivation": "式 (7) 用闭区间内的变换零点刻画加权生成函数分子的实非正零点。原题问对每个正参数，这一类实系数多项式是否对乘法封闭。",
+      "statement": "设 $a>0$ 为实数。对每个非负整数 $k$，记\n$$\n(a)_k=\\prod_{j=0}^{k-1}(a+j),\\qquad x^{\\underline{k}}=\\prod_{j=0}^{k-1}(x-j).\n$$\n两个空积均为 $1$。每个实系数多项式 $P$ 都有唯一展开式\n$$\nP(x)=\\sum_{k=0}^{n} b_k\\frac{x^{\\underline{k}}}{(a)_k}.\n$$\nVishnyakova 定义的线性算子为\n$$\n\\mathcal L_a(P)(x)=\\sum_{k=0}^{n} b_k x^k.\n$$\n\n设 $P_1,P_2\\in\\mathbb R[x]$ 为任意非零多项式。假设对每个 $i\\in\\{1,2\\}$ 及任意 $z\\in\\mathbb C$，均有\n$$\n(\\mathcal L_a(P_i))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{且}\\ -1\\le\\operatorname{Re}z\\le 0.\n$$\n对所有这样的 $a,P_1,P_2$，$\\mathcal L_a(P_1P_2)$ 是否必为非零多项式，且满足\n$$\n\\forall z\\in\\mathbb C,\\quad\n(\\mathcal L_a(P_1P_2))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{且}\\ -1\\le\\operatorname{Re}z\\le 0\n$$\n？",
+      "title": "Vishnyakova 开放问题 1.9：乘法是否保持 Pochhammer 变换后的根位于闭区间 [−1,0]"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-000301-9574-VishnyakovaPochhammerIntervalProduct",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included. All multiplicities are allowed, and nonzero polynomials of degree zero are included with no complex roots. The positive parameter restriction also permits the degree-zero normalization.",
+    "correspondence": {
+      "conclusion": "The conclusion asserts a nonzero image of the ordinary product and the same closed interval property for all its complex roots. The explicit nonzero conjunct preserves the intended evaluation semantics.",
+      "correspondence": "The map to complex coefficients is injective, so for all relevant nonzero polynomials the multiset-root predicate and the evaluation-zero implication agree. Set.Icc gives both weak endpoint inequalities.",
+      "definitions": "Definition 1.4, equation (8) on printed page 5, sends the normalized falling factorial to its monomial. Lean builds the map on the unnormalized basis by scaling the monomial by the evaluated ascending Pochhammer factor.",
+      "hypotheses": "The strict inequality on the real parameter, the two arbitrary nonzero real factors and the two root hypotheses on their images express the source premises. Invertibility makes the explicit nonzero guards faithful to the universal complex-zero reading.",
+      "reviewer": "site-review--7szrgyB5pMR4zBGkiQqpX39M7EhmzLMjUrgu6J4IJk",
+      "scope": "The affirmative proposition answers Vishnyakova’s full question for two factors over all positive real parameters. Wagner’s Theorem D at parameter one and the strict generating-numerator question are separately credited and located.",
+      "source_statement": "Open Problem 1.9 on printed page 7 asks whether both transformed factors having all zeros real in the closed interval [-1,0] implies that their transformed product has the same property for every a>0."
+    },
+    "dependencies": "The source mapping uses Definition 1.4 (8), the positivity of the ascending factorial, the real polynomial falling basis and complex coefficient extension. The proposed proof cites the pinned TwoFactor theorem at the exact frozen target.",
+    "domains": "The scalar a belongs to the positive reals, the transform acts on real polynomials and root quantification takes place over the complex numbers. The basis index is a natural number.",
+    "nonvacuity": "For every a>0 the constant factors 1 are admissible, and X/a maps to X. Injectivity and the domain property of the real polynomial ring ensure that the transformed product remains nonzero.",
+    "preparer": "site-publication-ea7884901ce82f37cd5e3710da256dd575aa61de",
+    "reviewer": "site-review--7szrgyB5pMR4zBGkiQqpX39M7EhmzLMjUrgu6J4IJk",
+    "source_sha256": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7",
+    "target_digest": "2dddb1dcd2bb5b8aef5b094c659b1576da285e29ae01d7ac0916ad74615534d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna Vishnyakova"
+    ],
+    "locator": "arXiv:2608.03723v1, §1, printed p. 7, Open Problem 1.9 and its preceding paragraph. Definition 1.4, (8), is on p. 5, and Theorem D on p. 7 gives the a=1 antecedent.",
+    "path": "README.md",
+    "prior_credit": "Vishnyakova poses the all-positive-parameter multiplication question in Open Problem 1.9 and defines the transform in Definition 1.4. The paper attributes the case a=1 (Theorem D) to D. G. Wagner [14]. The pinned TrureTuring formalization supplies the full two-factor result. The related Karp–Vishnyakova Open Problem 2 (arXiv:2509.13897v1) asks about strictly negative zeros of the weighted generating-function numerators.",
+    "revision": "ea7884901ce82f37cd5e3710da256dd575aa61de",
+    "sha256": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7"
+  },
+  "source_digest": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7",
+  "sources": {
+    "README.md": {
+      "sha256": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The sequence of descending Pochhammer polynomials. -/\nnoncomputable def VishnyakovaIntervalProduct.fallingSequence : Polynomial.Sequence ℝ where\n  elems' := descPochhammer ℝ\n  degree_eq' k := by\n    rw [degree_eq_natDegree (monic_descPochhammer ℝ k).ne_zero,\n      descPochhammer_natDegree]\n\n/-- The real polynomial basis given by the descending Pochhammer polynomials. -/\nnoncomputable def VishnyakovaIntervalProduct.fallingBasis : Module.Basis ℕ ℝ ℝ[X] :=\n  VishnyakovaIntervalProduct.fallingSequence.basis (fun k => by\n    change IsUnit (descPochhammer ℝ k).leadingCoeff\n    rw [(monic_descPochhammer ℝ k).leadingCoeff]\n    exact isUnit_one)\n\n/-- Vishnyakova's transform from Definition 1.4, equation (8). -/\nnoncomputable def VishnyakovaIntervalProduct.lOp (a : ℝ) : ℝ[X] →ₗ[ℝ] ℝ[X] :=\n  VishnyakovaIntervalProduct.fallingBasis.constr ℝ\n    (fun k => (ascPochhammer ℝ k).eval a • X ^ k)\n\n/-- All complex roots are real and lie in the closed interval [-1, 0]. -/\ndef VishnyakovaIntervalProduct.RealRootsInUnitInterval (p : ℝ[X]) : Prop :=\n  ∀ z ∈ (p.map (algebraMap ℝ ℂ)).roots,\n    z.im = 0 ∧ z.re ∈ Set.Icc (-1) 0\n\n/-- Vishnyakova, arXiv:2608.03723v1, Open Problem 1.9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 0 < a → ∀ f g : ℝ[X], f ≠ 0 → g ≠ 0 →\n    VishnyakovaIntervalProduct.RealRootsInUnitInterval\n      (VishnyakovaIntervalProduct.lOp a f) →\n    VishnyakovaIntervalProduct.RealRootsInUnitInterval\n      (VishnyakovaIntervalProduct.lOp a g) →\n    VishnyakovaIntervalProduct.lOp a (f * g) ≠ 0 ∧\n      VishnyakovaIntervalProduct.RealRootsInUnitInterval\n        (VishnyakovaIntervalProduct.lOp a (f * g))\n",
+    "state": "preparing",
+    "target_digest": "2dddb1dcd2bb5b8aef5b094c659b1576da285e29ae01d7ac0916ad74615534d8"
+  },
+  "target_id": "proposition"
+}
