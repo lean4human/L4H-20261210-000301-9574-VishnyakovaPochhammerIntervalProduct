@@ -24,6 +24,30 @@
           "value": "该性质表明，对每个正参数 $a$，所有经 $\\mathcal L_a$ 变换后根均位于 $[-1,0]$ 的非零实系数多项式构成的集合对乘法封闭。它推广了 $a=1$ 的乘法定理，涵盖两个端点及任意次数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints are included. All multiplicities are allowed, and nonzero polynomials of degree zero are included with no complex roots. The positive parameter restriction also permits the degree-zero normalization.",
+        "correspondence": {
+          "conclusion": "The conclusion asserts a nonzero image of the ordinary product and the same closed interval property for all its complex roots. The explicit nonzero conjunct preserves the intended evaluation semantics.",
+          "correspondence": "The map to complex coefficients is injective, so for all relevant nonzero polynomials the multiset-root predicate and the evaluation-zero implication agree. Set.Icc gives both weak endpoint inequalities.",
+          "definitions": "Definition 1.4, equation (8) on printed page 5, sends the normalized falling factorial to its monomial. Lean builds the map on the unnormalized basis by scaling the monomial by the evaluated ascending Pochhammer factor.",
+          "hypotheses": "The strict inequality on the real parameter, the two arbitrary nonzero real factors and the two root hypotheses on their images express the source premises. Invertibility makes the explicit nonzero guards faithful to the universal complex-zero reading.",
+          "reviewer": "site-review--7szrgyB5pMR4zBGkiQqpX39M7EhmzLMjUrgu6J4IJk",
+          "scope": "The affirmative proposition answers Vishnyakova’s full question for two factors over all positive real parameters. Wagner’s Theorem D at parameter one and the strict generating-numerator question are separately credited and located.",
+          "source_statement": "Open Problem 1.9 on printed page 7 asks whether both transformed factors having all zeros real in the closed interval [-1,0] implies that their transformed product has the same property for every a>0."
+        },
+        "dependencies": "The source mapping uses Definition 1.4 (8), the positivity of the ascending factorial, the real polynomial falling basis and complex coefficient extension. The proposed proof cites the pinned TwoFactor theorem at the exact frozen target.",
+        "domains": "The scalar a belongs to the positive reals, the transform acts on real polynomials and root quantification takes place over the complex numbers. The basis index is a natural number.",
+        "evidence": {
+          "audit_sha256": "453af8bcc190a9ff35b91dc0f4165c5025fb1e40770b745c975bfe4d10954a3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a9ec26e367f43117327a5ea001770bd015b70788766ba22409dd46bf3748188"
+        },
+        "nonvacuity": "For every a>0 the constant factors 1 are admissible, and X/a maps to X. Injectivity and the domain property of the real polynomial ring ensure that the transformed product remains nonzero.",
+        "preparer": "site-publication-ea7884901ce82f37cd5e3710da256dd575aa61de",
+        "reviewer": "site-review--7szrgyB5pMR4zBGkiQqpX39M7EhmzLMjUrgu6J4IJk",
+        "source_sha256": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7",
+        "target_digest": "2dddb1dcd2bb5b8aef5b094c659b1576da285e29ae01d7ac0916ad74615534d8"
+      },
       "source": {
         "authors": [
           "Anna Vishnyakova"
@@ -34,7 +58,7 @@
         "revision": "ea7884901ce82f37cd5e3710da256dd575aa61de",
         "sha256": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2dddb1dcd2bb5b8aef5b094c659b1576da285e29ae01d7ac0916ad74615534d8"
     }
   }
