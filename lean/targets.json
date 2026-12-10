@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-000301-9574-VishnyakovaPochhammerIntervalProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a>0$ be real. For each nonnegative integer $k$, write\n$$\n(a)_k=\\prod_{j=0}^{k-1}(a+j),\\qquad x^{\\underline{k}}=\\prod_{j=0}^{k-1}(x-j).\n$$\nBoth empty products are $1$. Every real polynomial $P$ has a unique expansion\n$$\nP(x)=\\sum_{k=0}^{n} b_k\\frac{x^{\\underline{k}}}{(a)_k}.\n$$\nVishnyakova’s linear operator is defined by\n$$\n\\mathcal L_a(P)(x)=\\sum_{k=0}^{n} b_k x^k.\n$$\n\nLet $P_1,P_2\\in\\mathbb R[x]$ be arbitrary nonzero polynomials. Suppose that for each $i\\in\\{1,2\\}$ and every $z\\in\\mathbb C$,\n$$\n(\\mathcal L_a(P_i))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{and}\\ -1\\le\\operatorname{Re}z\\le 0.\n$$\nMust $\\mathcal L_a(P_1P_2)$ be nonzero and satisfy\n$$\n\\forall z\\in\\mathbb C,\\quad\n(\\mathcal L_a(P_1P_2))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{and}\\ -1\\le\\operatorname{Re}z\\le 0\n$$\nfor every such $a,P_1,P_2$?",
+          "title": "Vishnyakova’s Open Problem 1.9 on multiplication preserving Pochhammer-transformed roots in the closed interval [-1,0]",
+          "value": "The property would make the entire class of nonzero real polynomials whose $\\mathcal L_a$ images have all zeros in $[-1,0]$ closed under multiplication for each positive parameter $a$. It extends the multiplication theorem for $a=1$ and applies to both endpoints and arbitrary degrees."
+        },
+        "zh": {
+          "statement": "设 $a>0$ 为实数。对每个非负整数 $k$，记\n$$\n(a)_k=\\prod_{j=0}^{k-1}(a+j),\\qquad x^{\\underline{k}}=\\prod_{j=0}^{k-1}(x-j).\n$$\n两个空积均为 $1$。每个实系数多项式 $P$ 都有唯一展开式\n$$\nP(x)=\\sum_{k=0}^{n} b_k\\frac{x^{\\underline{k}}}{(a)_k}.\n$$\nVishnyakova 定义的线性算子为\n$$\n\\mathcal L_a(P)(x)=\\sum_{k=0}^{n} b_k x^k.\n$$\n\n设 $P_1,P_2\\in\\mathbb R[x]$ 为任意非零多项式。假设对每个 $i\\in\\{1,2\\}$ 及任意 $z\\in\\mathbb C$，均有\n$$\n(\\mathcal L_a(P_i))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{且}\\ -1\\le\\operatorname{Re}z\\le 0.\n$$\n对所有这样的 $a,P_1,P_2$，$\\mathcal L_a(P_1P_2)$ 是否必为非零多项式，且满足\n$$\n\\forall z\\in\\mathbb C,\\quad\n(\\mathcal L_a(P_1P_2))(z)=0\n\\ \\Longrightarrow\\ \\operatorname{Im}z=0\\ \\text{且}\\ -1\\le\\operatorname{Re}z\\le 0\n$$\n？",
+          "title": "Vishnyakova 开放问题 1.9：乘法是否保持 Pochhammer 变换后的根位于闭区间 [−1,0]",
+          "value": "该性质表明，对每个正参数 $a$，所有经 $\\mathcal L_a$ 变换后根均位于 $[-1,0]$ 的非零实系数多项式构成的集合对乘法封闭。它推广了 $a=1$ 的乘法定理，涵盖两个端点及任意次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna Vishnyakova"
+        ],
+        "locator": "arXiv:2608.03723v1, §1, printed p. 7, Open Problem 1.9 and its preceding paragraph. Definition 1.4, (8), is on p. 5, and Theorem D on p. 7 gives the a=1 antecedent.",
+        "path": "README.md",
+        "prior_credit": "Vishnyakova poses the all-positive-parameter multiplication question in Open Problem 1.9 and defines the transform in Definition 1.4. The paper attributes the case a=1 (Theorem D) to D. G. Wagner [14]. The pinned TrureTuring formalization supplies the full two-factor result. The related Karp–Vishnyakova Open Problem 2 (arXiv:2509.13897v1) asks about strictly negative zeros of the weighted generating-function numerators.",
+        "revision": "ea7884901ce82f37cd5e3710da256dd575aa61de",
+        "sha256": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7"
+      },
+      "state": "preparing",
+      "target_digest": "2dddb1dcd2bb5b8aef5b094c659b1576da285e29ae01d7ac0916ad74615534d8"
+    }
+  }
 }
