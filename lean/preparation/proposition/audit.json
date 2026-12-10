@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The statement includes a=1 and all positive numbers below and above 1. The lower endpoint a=0 is outside the domain.",
+      "clause": "positive-real-parameter",
+      "conclusion": "The preservation claim holds for each allowed parameter using the corresponding transform at that very parameter.",
+      "definitions": "The binder a : ℝ and the inequality 0 < a encode the source real scalar parameter and its strict positive domain.",
+      "dependencies": "Positivity makes each finite rising Pochhammer product positive, allowing normalization of every falling basis vector.",
+      "hypotheses": "The condition 0 < a applies to the same parameter in the transform of both factors and the transform of their product.",
+      "nonvacuity": "The value a=1 is admissible. In fact for every a>0 the factors f=g=1 furnish admissible inputs.",
+      "quantifiers": "The outer universal binder ranges over the real numbers and its implication ranges over every strictly positive value of a.",
+      "scope_and_credit": "Vishnyakova explicitly asks for the extension to every a>0 on page 7 and credits the case a=1 in Theorem D to Wagner [14].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 both Pochhammer products equal 1. The basis formula takes 1 to 1 and preserves every constant coefficient polynomial.",
+      "clause": "normalized-falling-basis-transform",
+      "conclusion": "Linearity converts the expansion in the normalized falling basis to the ordinary monomial sum with the same coefficients.",
+      "definitions": "The target sends descPochhammer ℝ k to (ascPochhammer ℝ k).eval a times X^k, which sends the normalized vector to X^k.",
+      "dependencies": "The Lean construction uses Polynomial.Sequence.basis and Basis.constr. The fixed lOp_definition states the normalized identity.",
+      "hypotheses": "Each normalization denominator is nonzero by a>0, and monicity and degree k supply the unnormalized falling basis.",
+      "nonvacuity": "The normalized falling polynomials form a basis, making the expansion unique as a finitely supported coefficient family.",
+      "quantifiers": "The falling basis is indexed by every natural number k, and linear extension covers every real polynomial of finite degree.",
+      "scope_and_credit": "The normalization and linear operator come from Vishnyakova Definition 1.4, equation (8), with the degree zero term included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonzero constants, unequal degrees and either sign of a leading coefficient are all allowed by the factor quantifiers.",
+      "clause": "arbitrary-nonzero-real-factors",
+      "conclusion": "The later conclusion concerns the transform of the ordinary polynomial product of exactly these two arbitrary inputs.",
+      "definitions": "The type ℝ[X] denotes ordinary polynomials over ℝ, and f and g are the two untransformed source inputs P_1 and P_2.",
+      "dependencies": "The invertible basis map carries nonzero inputs to nonzero transforms, so the root multiset membership represents all evaluation zeros.",
+      "hypotheses": "The two nonzero hypotheses express the source all-zeros semantics because the transform is injective for positive a.",
+      "nonvacuity": "The pair f=g=1 satisfies both input root constraints at every a>0 because each transform is the constant 1.",
+      "quantifiers": "For each allowed a the target takes any ordered pair f,g with coefficients in ℝ and neither factor equal to zero.",
+      "scope_and_credit": "Open Problem 1.9 asks about arbitrary real factors. Its narrower a=1 antecedent is credited separately to Wagner [14].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints satisfy Set.Icc. Multiset membership checks repeated roots, and a nonzero constant has an empty root multiset.",
+      "clause": "both-complex-root-premises",
+      "conclusion": "Together the two universal root conditions supply the inputs to the forward implication about the transformed product.",
+      "definitions": "The target extends coefficients through algebraMap ℝ ℂ and requires z.im=0 and z.re in Set.Icc (-1) 0.",
+      "dependencies": "Complex evaluation zeros agree with root multiset membership because coefficient extension is injective and each transform is nonzero.",
+      "hypotheses": "RealRootsInUnitInterval is applied to lOp a f and lOp a g separately, implementing both transformed-factor hypotheses.",
+      "nonvacuity": "Each factor may be 1. For a nonconstant example the factor X/a maps to X, which has its root at the allowed endpoint 0.",
+      "quantifiers": "Each of the two factor premises applies to every complex zero of that factor after applying the transform.",
+      "scope_and_credit": "The real closed interval comes from the text of Open Problem 1.9. Equation (7) explains the interval in the preceding discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same closed endpoints and all root multiplicities are retained. A constant output may satisfy the root condition with an empty roots multiset.",
+      "clause": "transformed-product-conclusion",
+      "conclusion": "The target asserts the transformed product is nonzero and each of its complex roots is real and has real part in the closed interval.",
+      "definitions": "The expression lOp a (f * g) applies the same real linear map after ordinary multiplication in ℝ[X].",
+      "dependencies": "The nonzero output establishes equivalence of the multiset-root conclusion with the manuscript universal evaluation implication.",
+      "hypotheses": "The positive scalar and both nonzero factor and transformed-root premises precede both conjuncts of the output claim.",
+      "nonvacuity": "The real polynomial ring has no zero divisors and the positive-parameter transform is injective. Their combination ensures the output is nonzero.",
+      "quantifiers": "The conclusion applies to every pair satisfying the premises and to every complex zero of its transformed product.",
+      "scope_and_credit": "The forward implication is the affirmative proposition of Vishnyakova Open Problem 1.9. The pinned TrureTuring declaration proves that full direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a9ec26e367f43117327a5ea001770bd015b70788766ba22409dd46bf3748188",
+  "repository": "lean4human/L4H-20261210-000301-9574-VishnyakovaPochhammerIntervalProduct",
+  "reviewer_operation": "site-review--7szrgyB5pMR4zBGkiQqpX39M7EhmzLMjUrgu6J4IJk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the full affirmative reading of Open Problem 1.9 on printed page 7 and its Definition 1.4 on page 5. They account for the arbitrary positive real parameter, normalization including degree zero, both real inputs and their transformed root hypotheses, ordinary multiplication, and the transformed product’s closed interval condition. Invertibility and absence of zero divisors account for the explicit nonzero guards needed for the Lean root multiset semantics. The original question and both endpoint cases are represented in the frozen README and Target.lean.",
+  "source_digest": "e25a3fc472a4f68b9c8ed67c191f3a1a0a15b588f09f286e879fa88f669aa4c7",
+  "target_id": "proposition"
+}
